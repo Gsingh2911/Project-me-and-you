@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050713">
+<title>Operation Dil Connection ❤️⚡</title>
+<style>
+:root{
+  --pink:#ff3f83;--cyan:#00eaff;--purple:#a855f7;
+  --bg:#050713;--panel:rgba(9,17,34,.94);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;overflow-x:hidden;color:#fff;
+  background:radial-gradient(ellipse at 50% 45%,#101b36 0%,#070b19 48%,#03050d 100%);
+  font-family:Arial,Helvetica,sans-serif;
+}
+#circuit-bg,#spark-canvas,#confetti{
+  position:fixed;inset:0;width:100%;height:100%;pointer-events:none;
+}
+#circuit-bg{z-index:0;opacity:.75}
+#spark-canvas{z-index:1}
+#confetti{z-index:20}
+.ambient{
+  position:fixed;width:35vw;height:35vw;border-radius:50%;filter:blur(90px);
+  opacity:.13;pointer-events:none;z-index:0;animation:ambientMove 10s ease-in-out infinite alternate;
+}
+.ambient.a{background:var(--pink);left:-15vw;top:10vh}
+.ambient.b{background:var(--cyan);right:-15vw;bottom:5vh;animation-delay:-5s}
+@keyframes ambientMove{to{transform:translate(12vw,8vh) scale(1.25);opacity:.23}}
+.top-controls{position:fixed;top:14px;right:14px;z-index:30}
+.music-btn{
+  background:#0c1930;color:#dffcff;border:1px solid #00eaff88;border-radius:30px;
+  padding:10px 15px;box-shadow:0 0 12px #00eaff33,inset 0 0 10px #00eaff12;
+  cursor:pointer;font-weight:bold
+}
+.container{
+  position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;
+  justify-content:center;padding:65px 14px 25px
+}
+.card{
+  position:relative;isolation:isolate;width:100%;max-width:560px;padding:34px 23px;
+  text-align:center;border-radius:25px;background:var(--panel);
+  border:1px solid #ffffff20;backdrop-filter:blur(13px);
+  box-shadow:0 0 18px #00eaff20,0 0 45px #ff3f8318,inset 0 0 28px #00eaff08;
+}
+.card::before{
+  content:"";position:absolute;inset:-2px;border-radius:27px;padding:2px;
+  background:conic-gradient(from var(--angle),transparent 0deg,#00eaff 55deg,transparent 105deg,
+    #ff3f83 180deg,transparent 230deg,#a855f7 290deg,transparent 340deg);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:borderSpin 5s linear infinite;z-index:-1;filter:drop-shadow(0 0 7px #00eaff);
+}
+@property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes borderSpin{to{--angle:360deg}}
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:25px;pointer-events:none;
+  box-shadow:inset 0 0 22px #00eaff0b,0 0 24px #ff3f8310;animation:cardPulse 2.8s ease-in-out infinite alternate
+}
+@keyframes cardPulse{to{box-shadow:inset 0 0 32px #00eaff19,0 0 38px #ff3f8325}}
+.tag{color:var(--cyan);font-size:10px;letter-spacing:3px;margin-bottom:22px;text-shadow:0 0 12px #00eaff}
+.progress{height:5px;border-radius:20px;background:#25334a;overflow:hidden;margin-bottom:25px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));box-shadow:0 0 12px var(--cyan);transition:width .5s}
+.step{font-size:10px;letter-spacing:2px;color:#92a9c4;margin-bottom:15px}
+h1{font-size:clamp(28px,7vw,43px);line-height:1.15;color:#ff6397;text-shadow:0 0 7px #ff3f83,0 0 20px #ff176b,0 0 38px #ff176b66;margin-bottom:17px}
+h2{color:var(--cyan);font-size:22px;margin-bottom:18px;text-shadow:0 0 12px #00eaff88}
+p{font-size:15px;line-height:1.85;color:#dbe5f3}
+.cyan{color:var(--cyan);text-shadow:0 0 10px #00eaff88}
+.pink{color:#ff8bb0;text-shadow:0 0 10px #ff3f8377}
+.heart{
+  display:inline-block;font-size:86px;margin:18px 0;filter:drop-shadow(0 0 8px #ff2f75) drop-shadow(0 0 24px #ff176b);
+  animation:heartbeat 1.05s infinite
+}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.data{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:22px 0}
+.parameter{
+  padding:15px 7px;border-radius:13px;background:linear-gradient(145deg,#132944,#101a2e);
+  border:1px solid #24516a;box-shadow:inset 0 0 14px #00eaff0b,0 0 9px #00eaff0b;transition:.25s
+}
+.parameter:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 0 17px #00eaff55}
+.parameter span{display:block;color:var(--cyan);font-size:11px;margin-bottom:8px;text-shadow:0 0 8px #00eaff88}
+.parameter strong{font-size:13px}
+.terminal{
+  text-align:left;padding:14px;margin:19px 0;border:1px solid #00eaff55;border-radius:12px;
+  background:#030b17;color:#67ffb1;font:12px/2.0 Consolas,monospace;
+  box-shadow:inset 0 0 18px #00eaff12,0 0 13px #00eaff1c
+}
+.status{color:#55ffad;font-size:12px;letter-spacing:2px;margin:20px 0;text-shadow:0 0 10px #42ff9c}
+.led{display:inline-block;width:10px;height:10px;border-radius:50%;background:#42ff9c;box-shadow:0 0 7px #42ff9c,0 0 17px #42ff9c;animation:ledBlink .8s infinite}
+@keyframes ledBlink{50%{opacity:.3;box-shadow:0 0 2px #42ff9c}}
+.action{
+  margin:8px 4px;padding:13px 22px;border:1px solid transparent;border-radius:30px;
+  font-size:14px;font-weight:bold;cursor:pointer;transition:transform .2s,box-shadow .2s;
+}
+.action:hover{transform:translateY(-2px) scale(1.04)}
+.primary{
+  color:#fff;background:linear-gradient(100deg,#ff2868,#ff78a0);
+  box-shadow:0 0 9px #ff3f83,0 0 22px #ff3f8366
+}
+.primary:hover{box-shadow:0 0 14px #ff3f83,0 0 34px #ff3f83aa}
+.secondary{color:#fff;background:#20334c;border-color:#52718c;box-shadow:0 0 12px #00eaff22}
+.back{color:#b8cce0;background:transparent;border-color:#52718c}
+.screen{display:none}
+.screen.active{display:block;animation:screenIn .55s ease both}
+@keyframes screenIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+#result{
+  display:none;margin-top:22px;padding:18px 10px;border:1px solid #ff3f8377;border-radius:15px;
+  color:#ff9ab9;font-size:17px;line-height:1.9;background:#ff3f8309;box-shadow:0 0 20px #ff3f8322
+}
+.small{margin-top:24px;color:#8298b3;font-size:10px;letter-spacing:1px;line-height:1.8}
+.signature{color:#ff83a7;text-shadow:0 0 9px #ff3f83}
+@media(max-width:420px){.card{padding:28px 15px}.parameter strong{font-size:11px}p{font-size:14px}.tag{letter-spacing:2px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="circuit-bg"></canvas>
+<canvas id="spark-canvas"></canvas>
+<canvas id="confetti"></canvas>
+
+<div class="ambient a"></div><div class="ambient b"></div>
+<div class="top-controls"><button class="music-btn" id="musicBtn" onclick="toggleMusic()">♫ Music OFF</button></div>
+
+<main class="container">
+<div class="card">
+  <div class="tag">⚡ ELECTRICAL ENGINEERING PROJECT ⚡</div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="stepLabel" class="step">SYSTEM INITIALIZATION</div>
+
+  <section class="screen active">
+    <h1>OPERATION<br>DIL CONNECTION</h1>
+    <div class="heart">❤️</div>
+    <p>Ek special project hai...<br>Jiska design thoda alag hai,<br>aur jiska output meri poori life change kar sakta hai.</p>
+    <br><p class="cyan">PROJECT STATUS: INITIALIZING...</p>
+    <button class="action primary" onclick="next(1)">START PROJECT ⚡</button>
+  </section>
+
+  <section class="screen">
+    <h2>01. CIRCUIT CONNECTION</h2>
+    <div class="heart">💗</div>
+    <p>Maine life mein bahut saare circuits design kiye hain, bahut saare connections banaye hain...
+    <br><br>Lekin tumse jo connection bana hai, woh sabse special hai.
+    <br><br>Pata nahi kaise, lekin tum meri life ka sabse beautiful connection ban gayi ho.
+    <br><br><span class="pink">Some connections are made by destiny. ❤️</span></p>
+    <button class="action back" onclick="previous()">← BACK</button>
+    <button class="action primary" onclick="next(2)">NEXT →</button>
+  </section>
+
+  <section class="screen">
+    <h2>02. TECHNICAL ANALYSIS</h2>
+    <p>My Heart's Electrical Parameters ❤️</p>
+    <div class="data">
+      <div class="parameter"><span>VOLTAGE ⚡</span><strong>Unlimited Attraction</strong></div>
+      <div class="parameter"><span>CURRENT ❤️</span><strong>Feelings Flowing</strong></div>
+      <div class="parameter"><span>RESISTANCE</span><strong>Zero Distance</strong></div>
+      <div class="parameter"><span>POWER 🔋</span><strong>You Are My Energy</strong></div>
+      <div class="parameter"><span>FREQUENCY</span><strong>24/7 Your Thoughts</strong></div>
+      <div class="parameter"><span>CONNECTION</span><strong>One & Only You</strong></div>
+    </div>
+    <div class="terminal">&gt; HEART SENSOR: ACTIVE<br>&gt; ATTRACTION: DETECTED<br>&gt; FEELINGS: GENUINE<br>&gt; DISTANCE: IRRELEVANT<br>&gt; SPECIAL PERSON: YOU ❤️</div>
+    <button class="action back" onclick="previous()">← BACK</button>
+    <button class="action primary" onclick="next(3)">RUN FINAL TEST ⚡</button>
+  </section>
+
+  <section class="screen">
+    <h2>03. FINAL TESTING</h2>
+    <div class="heart">💓</div>
+    <p>Testing complete...<br><br>Result: My heart has detected a special connection.
+    <br><br>Main promise nahi karunga ki life mein kabhi problems nahi aayengi...
+    <br><br>Lekin har problem ko milkar troubleshoot karna chahta hoon.</p>
+    <div class="terminal">&gt; TEST 01: TRUST ........ PASS<br>&gt; TEST 02: RESPECT ....... PASS<br>&gt; TEST 03: CARE .......... PASS<br>&gt; TEST 04: LOYALTY ....... PASS<br>&gt; TEST 05: LIFETIME ...... WAITING ❤️</div>
+    <div class="status"><span class="led"></span> SYSTEM READY</div>
+    <button class="action back" onclick="previous()">← BACK</button>
+    <button class="action primary" onclick="next(4)">OPEN FINAL PROPOSAL ❤️</button>
+  </section>
+
+  <section class="screen">
+    <h1>FINAL PROPOSAL ❤️</h1>
+    <div class="heart">❤️</div>
+    <p>Ab tak meri life ek incomplete circuit thi...<br><br>Tum mili toh laga ki missing connection mil gaya.
+    <br><br>Main apni life ke iss project ko tumhare saath complete karna chahta hoon.
+    <br><br>Na koi temporary connection, na koi short-term project...
+    <br><br><span class="pink">Bas ek lifetime connection. ❤️</span></p>
+    <h2 style="margin-top:25px;color:#ff7399">Kya tum meri life ki<br>PERMANENT CONNECTION banogi?</h2>
+    <button class="action primary" onclick="yes()">YES ❤️</button>
+    <button class="action secondary" onclick="notYet()">NOT SURE</button>
+    <button class="action back" onclick="previous()">← BACK</button>
+    <div id="result"></div>
+  </section>
+
+  <p class="small">DESIGNED WITH ❤️ BY AN ELECTRICAL ENGINEER<br><br><span class="signature">PROJECT: YOU + ME | NEON EDITION</span></p>
+</div>
+</main>
+
+<script>
+const screens=[...document.querySelectorAll(".screen")];
+const labels=["SYSTEM INITIALIZATION","CIRCUIT CONNECTION","TECHNICAL ANALYSIS","FINAL TESTING","LIFETIME PROPOSAL"];
+let current=0;
+function updateProgress(){
+  document.getElementById("bar").style.width=(current/(screens.length-1)*100)+"%";
+  document.getElementById("stepLabel").textContent=labels[current];
+}
+function showScreen(index){
+  screens[current].classList.remove("active");
+  current=index;screens[current].classList.add("active");updateProgress();
+  document.getElementById("result").style.display="none";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function next(index){if(index>=0&&index<screens.length)showScreen(index)}
+function previous(){if(current>0)showScreen(current-1)}
+updateProgress();
+
+function yes(){
+  const result=document.getElementById("result");
+  result.style.display="block";
+  result.innerHTML='<div style="font-size:38px">💍❤️💍</div>⚡ CONNECTION ESTABLISHED! ❤️<br><br>PROJECT: YOU + ME<br>STATUS: LIFETIME CONNECTION ACTIVE 💍<br><br>Thank you for making my world special! ❤️<br><br><small>THE BEST PROJECT OF MY LIFE.</small>';
+  launchConfetti();
+}
+function notYet(){
+  const result=document.getElementById("result");
+  result.style.display="block";
+  result.innerHTML='<div style="font-size:35px">💗</div>Koi baat nahi ❤️<br><br>Tumhara answer jo bhi ho, main uski respect karunga.<br><br>No pressure. Take your time. ❤️';
+}
+
+/* Animated circuit traces + travelling electric pulses */
+const circuit=document.getElementById("circuit-bg"), cctx=circuit.getContext("2d");
+let cw=0,ch=0, paths=[];
+function resize(){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  [circuit,document.getElementById("spark-canvas")].forEach(c=>{
+    c.width=Math.floor(innerWidth*dpr);c.height=Math.floor(innerHeight*dpr);
+    c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";
+    c.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+  });
+  cw=innerWidth;ch=innerHeight;buildPaths();
+}
+function buildPaths(){
+  paths=[];const gap=62;
+  // Horizontal and vertical PCB-like tracks, with small right-angle branches.
+  for(let y=gap;y<ch;y+=gap){
+    paths.push({pts:[[-20,y],[cw+20,y]],phase:Math.random()*100,color:Math.random()>.5?"cyan":"pink"});
+  }
+  for(let x=gap;x<cw;x+=gap){
+    paths.push({pts:[[x,-20],[x,ch+20]],phase:Math.random()*100,color:Math.random()>.5?"cyan":"pink"});
+  }
+  // Extra stepped traces give the background a circuit-board appearance.
+  for(let i=0;i<24;i++){
+    let x=Math.random()*cw,y=Math.random()*ch,dx=(Math.random()>.5?1:-1)*(50+Math.random()*130),
+      dy=(Math.random()>.5?1:-1)*(35+Math.random()*100);
+    paths.push({pts:[[x,y],[x+dx,y],[x+dx,y+dy]],phase:Math.random()*100,color:Math.random()>.5?"cyan":"pink"});
+  }
+}
+window.addEventListener("resize",resize);resize();
+let tick=0;
+function drawCircuit(){
+  cctx.clearRect(0,0,cw,ch);tick+=.012;
+  paths.forEach(p=>{
+    const col=p.color==="cyan"?"0,234,255":"255,63,131";
+    cctx.save();cctx.lineWidth=1;cctx.strokeStyle=`rgba(${col},.16)`;
+    cctx.shadowColor=`rgb(${col})`;cctx.shadowBlur=5;
+    cctx.beginPath();p.pts.forEach((pt,i)=>i?cctx.lineTo(pt[0],pt[1]):cctx.moveTo(pt[0],pt[1]));cctx.stroke();
+    // Moving bright pulse travels along each track.
+    let total=0,segs=[];
+    for(let i=1;i<p.pts.length;i++){
+      const a=p.pts[i-1],b=p.pts[i],len=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      segs.push({a,b,len,start:total});total+=len;
+    }
+    const pos=((tick*95+p.phase*19)%(total||1));let seg=segs.find(s=>pos<=s.start+s.len)||segs[segs.length-1];
+    if(seg){
+      const t=(pos-seg.start)/(seg.len||1),x=seg.a[0]+(seg.b[0]-seg.a[0])*t,y=seg.a[1]+(seg.b[1]-seg.a[1])*t;
+      const grad=cctx.createRadialGradient(x,y,0,x,y,15);
+      grad.addColorStop(0,`rgba(${col},.95)`);grad.addColorStop(.25,`rgba(${col},.45)`);grad.addColorStop(1,`rgba(${col},0)`);
+      cctx.fillStyle=grad;cctx.beginPath();cctx.arc(x,y,15,0,Math.PI*2);cctx.fill();
+      cctx.fillStyle=`rgba(${col},1)`;cctx.beginPath();cctx.arc(x,y,2.2,0,Math.PI*2);cctx.fill();
+    }
+    // Tiny glowing terminal nodes.
+    if(p.pts.length===2){
+      cctx.fillStyle=`rgba(${col},.45)`;cctx.beginPath();cctx.arc(p.pts[0][0],p.pts[0][1],2,0,Math.PI*2);cctx.fill();
+    }
+    cctx.restore();
+  });
+  requestAnimationFrame(drawCircuit);
+}
+drawCircuit();
+
+/* Floating electrical sparks */
+const sparkCanvas=document.getElementById("spark-canvas"),sctx=sparkCanvas.getContext("2d");
+let sparks=[];
+function addSpark(){
+  sparks.push({x:Math.random()*cw,y:Math.random()*ch,vx:(Math.random()-.5)*1.1,vy:-.5-Math.random()*1.4,
+    life:35+Math.random()*55,r:1+Math.random()*2,hue:Math.random()>.5?190:335});
+}
+function drawSparks(){
+  sctx.clearRect(0,0,cw,ch);
+  if(Math.random()<.38)addSpark();
+  sparks.forEach((s,i)=>{
+    s.x+=s.vx;s.y+=s.vy;s.life--;
+    sctx.save();sctx.globalAlpha=Math.min(1,s.life/20)*.8;
+    sctx.fillStyle=`hsl(${s.hue},100%,70%)`;sctx.shadowColor=sctx.fillStyle;sctx.shadowBlur=12;
+    sctx.beginPath();sctx.arc(s.x,s.y,s.r,0,Math.PI*2);sctx.fill();sctx.restore();
+    if(s.life<=0)sparks.splice(i,1);
+  });
+  requestAnimationFrame(drawSparks);
+}
+drawSparks();
+
+/* Celebration confetti */
+function launchConfetti(){
+  const canvas=document.getElementById("confetti"),ctx=canvas.getContext("2d");
+  const dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;
+  canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const colors=["#ff386b","#00e5ff","#fff","#ffd166","#b56bff"];
+  const pieces=Array.from({length:170},()=>({x:Math.random()*innerWidth,y:-Math.random()*innerHeight,
+    size:3+Math.random()*6,speed:2+Math.random()*4,drift:(Math.random()-.5)*2,
+    color:colors[Math.floor(Math.random()*colors.length)],rot:Math.random()*6}));
+  let frame=0;
+  function animate(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    pieces.forEach(p=>{
+      p.y+=p.speed;p.x+=p.drift;p.rot+=.08;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;
+      ctx.shadowColor=p.color;ctx.shadowBlur=8;ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*1.5);ctx.restore();
+    });
+    if(++frame<260)requestAnimationFrame(animate);else ctx.clearRect(0,0,innerWidth,innerHeight);
+  }
+  animate();
+}
+
+/* Optional soft synthesized notes. Starts only after the user taps Music. */
+let audio=null,musicTimer=null,musicOn=false;
+function toggleMusic(){
+  const btn=document.getElementById("musicBtn");
+  if(!musicOn){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC){btn.textContent="♫ Not supported";return}
+    audio=new AC();if(audio.state==="suspended")audio.resume();
+    const notes=[261.63,329.63,392,329.63,293.66,349.23];let i=0;musicOn=true;
+    function note(){
+      if(!musicOn||!audio)return;
+      const osc=audio.createOscillator(),gain=audio.createGain();
+      osc.type="sine";osc.frequency.value=notes[i++%notes.length];
+      gain.gain.setValueAtTime(.0001,audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.025,audio.currentTime+.08);
+      gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.75);
+      osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.8);
+    }
+    note();musicTimer=setInterval(note,850);btn.textContent="♫ Music ON";
+  }else{
+    musicOn=false;clearInterval(musicTimer);
+    if(audio){audio.close();audio=null}
+    btn.textContent="♫ Music OFF";
+  }
+}
+</script>
+</body>
+</html>
